@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>УРМ 2 КАЗИК</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111522;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 16px;text-align:center;background:linear-gradient(135deg,#682be0,#e33d91)}
+h1{margin:0;font-size:28px}header p{margin:8px 0 0;color:#f5eaff}
+main{max-width:760px;margin:auto;padding:16px}
+.balance{background:#202941;border:1px solid #394765;border-radius:16px;padding:15px;text-align:center;font-size:20px;margin-bottom:16px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case{background:#202941;border:1px solid #394765;border-radius:16px;padding:14px;text-align:center}
+.emoji{font-size:48px;margin:8px}.case h2{font-size:18px;margin:5px}
+button{border:0;border-radius:10px;padding:12px 16px;background:#9c4dff;color:white;font-weight:bold;font-size:15px;width:100%;margin-top:8px}
+button:disabled{opacity:.5}.result{margin-top:16px;background:#202941;border-radius:16px;padding:16px;text-align:center;min-height:80px}
+.small{color:#b9c3d8;font-size:13px}.inventory{margin-top:18px;background:#202941;border-radius:16px;padding:14px}
+@media(max-width:420px){.cases{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>🎰 УРМ 2 КАЗИК</h1><p>Кейсы по мотивам «Украдите русский мем 2»</p></header>
+<main>
+<div class="balance">🪙 Баланс: <b id="balance">2500</b> монет</div>
+<div class="cases">
+<div class="case"><div class="emoji">📦</div><h2>Стартовый кейс</h2><p>Цена: 100 🪙</p><button onclick="openCase(100,'Стартовый')">Открыть</button></div>
+<div class="case"><div class="emoji">💎</div><h2>Мемный кейс</h2><p>Цена: 300 🪙</p><button onclick="openCase(300,'Мемный')">Открыть</button></div>
+<div class="case"><div class="emoji">🔥</div><h2>Редкий кейс</h2><p>Цена: 700 🪙</p><button onclick="openCase(700,'Редкий')">Открыть</button></div>
+<div class="case"><div class="emoji">👑</div><h2>Легендарный кейс</h2><p>Цена: 1200 🪙</p><button onclick="openCase(1200,'Легендарный')">Открыть</button></div>
+</div>
+<div class="result" id="result">Выбери кейс, чтобы испытать удачу! 🍀</div>
+<div class="inventory"><h2>🎒 Инвентарь</h2><div id="inventory" class="small">Пока пусто</div></div>
+<p class="small">Игра использует только виртуальные монеты. Это фан-проект, не связанный с Roblox.</p>
+</main>
+<script>
+let balance=2500, items=[];
+const pool=[
+ {name:"Обычный мем",emoji:"😎",chance:55,price:50},
+ {name:"Смешной мем",emoji:"😂",chance:27,price:150},
+ {name:"Редкий мем",emoji:"🔥",chance:13,price:450},
+ {name:"Легендарный мем",emoji:"👑",chance:5,price:1500}
+];
+function openCase(cost,kind){
+ if(balance<cost){document.getElementById('result').textContent='Не хватает монет!';return}
+ balance-=cost;
+ let roll=Math.random()*100, sum=0, item=pool[0];
+ for(const p of pool){sum+=p.chance;if(roll<sum){item=p;break}}
+ balance+=item.price;
+ items.unshift(item);
+ document.getElementById('balance').textContent=balance;
+ document.getElementById('result').innerHTML=`${item.emoji}<br><b>${item.name}</b><br>Кейс: ${kind}<br><span class="small">Стоимость награды: ${item.price} 🪙</span>`;
+ document.getElementById('inventory').textContent=items.map(x=>x.emoji+' '+x.name).join(' · ');
+}
+</script>
+</body></html>
